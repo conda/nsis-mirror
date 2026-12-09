@@ -10,7 +10,7 @@ jobs:
     strategy:
       matrix:
         python-version: ['3.x']  # 2.x is supported but EOL on GitHub Actions
-        os: [ubuntu-22.04, ubuntu-24.04, macos-15-intel, windows-2022]
+        os: [ubuntu-24.04, macos-15-intel, windows-2022]
         log: [yes, no]
         include:
           - nightly: nightly

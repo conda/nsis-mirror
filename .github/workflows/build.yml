@@ -10,11 +10,11 @@ jobs:
     strategy:
       matrix:
         python-version: ['3.x']  # 2.x is supported but EOL on GitHub Actions
-        os: [ubuntu-20.04, ubuntu-24.04, macos-11, macos-12, windows-2019]  # TODO fails to find VC windows-2022
+        os: [ubuntu-22.04, ubuntu-24.04, macos-15-intel, windows-2022]
         log: [yes, no]
         include:
           - nightly: nightly
-            os: windows-2019
+            os: windows-2022
             log: no
             python-version: 3.x
     
@@ -80,7 +80,7 @@ jobs:
 
   nightly:
     if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     needs: [build]
     steps:
       - name: Download a single artifact
